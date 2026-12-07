@@ -98,8 +98,7 @@ datasets/                     sample data used for testing (not part of the skil
   loans_sample.csv            3,200 synthetic loans
   make_sample_loans.py        the script that generated loans_sample.csv
   taxis.csv                   6,433 taxi trips (used to exercise the other chart types)
-test-results/                 screenshots of the generated dashboards (not part of the skill); loans-final.png and
-                              taxi-final.png are the final output, the other three are from before bug fixes
+test-results/                 screenshots of the generated dashboards (not part of the skill)
 ```
 
 `datasets/` and `test-results/` are **not** part of the skill, which works on whatever data file the user gives it.
@@ -172,12 +171,3 @@ python dashboard_app/app.py --port 8050      # then open http://127.0.0.1:8050
 
 With your own data, replace the data path and edit `config.json` (fields are in
 [`templates/CONFIG_REFERENCE.md`](dashboard-builder/templates/CONFIG_REFERENCE.md)) instead of using the example config.
-
----
-
-## Limitations
-
-- One data table per dashboard (pick a sheet with `--sheet`). Joins across files are not supported.
-- Filters are one table-wide set; there are no cross-chart click-to-filter interactions.
-- It reads the whole file into memory, so it suits files up to a few hundred thousand rows.
-- Date text is parsed automatically; ambiguous formats such as 03/04/2024 are read month-first.
