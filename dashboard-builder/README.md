@@ -1,7 +1,8 @@
 # Dashboard Builder: a portable agent skill
 
 CSE 628: Data Visualization, Daffodil International University. Instructor: Sadat Hasan.
-Group member: Tazeen Ehsan Teebro (2621-25-011).
+Group members: Tazeen Ehsan Teebro (261-25-011), Md. Abdur Razzak (261-25-012), Farjana Nasrin (261-25-014),
+Anika Tahsin Prova (252-25-016), Md Jubaier Hasan Emon (261-25-029).
 
 An [Agent Skill](https://agentskills.io) (open `SKILL.md` format) that lets an AI coding agent turn a
 **plain-language request + a dataset** (CSV, TSV, Excel, JSON) into a **working, interactive Python dashboard**
