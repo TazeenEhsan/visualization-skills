@@ -7,7 +7,6 @@
 | Name | ID |
 |---|---|
 | Tazeen Ehsan Teebro | 2621-25-011 |
-| *(more members to be added)* | |
 
 ---
 
