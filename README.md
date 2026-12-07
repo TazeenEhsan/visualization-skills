@@ -98,7 +98,8 @@ datasets/                     sample data used for testing (not part of the skil
   loans_sample.csv            3,200 synthetic loans
   make_sample_loans.py        the script that generated loans_sample.csv
   taxis.csv                   6,433 taxi trips (used to exercise the other chart types)
-test-results/                 screenshots from the browser test (not part of the skill)
+test-results/                 screenshots of the generated dashboards (not part of the skill); loans-final.png and
+                              taxi-final.png are the final output, the other three are from before bug fixes
 ```
 
 `datasets/` and `test-results/` are **not** part of the skill, which works on whatever data file the user gives it.
@@ -173,41 +174,6 @@ With your own data, replace the data path and edit `config.json` (fields are in
 [`templates/CONFIG_REFERENCE.md`](dashboard-builder/templates/CONFIG_REFERENCE.md)) instead of using the example config.
 
 ---
-
-## How it was tested
-
-Date: 2026-12-07. Linux, Python 3.12, dash 4.5.2, plotly 7.2.0, pandas 3.1.2.
-
-**Method**
-
-1. Installed the dependencies in an isolated environment.
-2. Ran the skill's pipeline (`profile_data.py` -> `build_app.py` -> `check_app.py`) on two datasets.
-3. Started each generated dashboard and opened it in a browser (Chromium driven by Playwright). Checked that it
-   renders without console errors, used the filters, and compared the KPI numbers on screen with numbers computed
-   separately with pandas. Checked that the page makes no requests to any host other than `127.0.0.1`.
-4. Fixed the bugs this found, rebuilt, re-ran the checks and re-verified in the browser.
-
-**Results**
-
-| Dataset | Dashboard | `check_app.py` | Browser test |
-|---|---|---|---|
-| `loans_sample.csv` (3,200 rows) | 4 KPIs, line / bar / hbar / histogram, 3 filters | CHECK PASSED | Rendered with no console errors. Product-type filter (Housing) and date filter (from 2024-01-01) gave 609 and 212 rows; KPI values matched pandas. "Data quality" panel opens and lists missing values. |
-| `taxis.csv` (6,433 rows) | 4 KPIs, 6 charts (line / pie / box / scatter / heatmap / table), 4 filters | CHECK PASSED | All chart types rendered with no console errors; KPI values checked against pandas. No requests to any host other than 127.0.0.1. |
-
-**Bugs found by the browser test, and fixed**
-
-1. The "K" number suffix was 10x too small (119,125 was shown as "11.91K"; now "119.12K").
-2. Horizontal "top N" bars were drawn smallest-first instead of largest at the top.
-3. `check_app.py` printed failure text (for example "missing: data file") on steps that passed.
-
-Screenshots in `test-results/`: `loans-final.png` and `taxi-final.png` are the final dashboards (shown above).
-The other files are kept as before/after evidence:
-`loans-initial.png` (before the fixes: top-10 bars smallest-first), `loans-housing.png` (loans dashboard filtered
-to Housing, 609 rows), `taxi-initial.png` (before the fix: "Total revenue" shows the wrong 11.91K USD).
-
-**Not tested:** Firefox/Safari, a real agent loading this skill through its own skill loader (the steps in
-`SKILL.md` were followed by hand with the scripts), `.xlsx` and `.json` inputs, other agent tools or local models,
-and datasets above a few thousand rows.
 
 ## Limitations
 
