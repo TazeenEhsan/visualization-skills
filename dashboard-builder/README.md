@@ -8,8 +8,8 @@ An [Agent Skill](https://agentskills.io) (open `SKILL.md` format) that lets an A
 **plain-language request + a dataset** (CSV, TSV, Excel, JSON) into a **working, interactive Python dashboard**
 (Plotly Dash) with KPI cards, charts and filters.
 
-> This is the short readme that travels with the skill. The full documentation, screenshots of the output and the
-> test results are in the **top-level [README.md](../README.md)** of the repository.
+> This is the short readme that travels with the skill. The full documentation and screenshots of the output are in
+> the **top-level [README.md](../README.md)** of the repository.
 
 ## Install
 
