@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.playwright-mcp/
+# generated output when trying the skill
+dashboard_app/
+config.json
+draft_config.json

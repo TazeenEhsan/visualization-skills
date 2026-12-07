@@ -1,0 +1,45 @@
+{
+  "title": "Loan portfolio dashboard",
+  "data_file": "loans.csv",
+  "kpis": [
+    {"label": "Total disbursed", "metric": {"agg": "sum", "column": "disbursed_amount", "unit": "BDT"}},
+    {"label": "Number of loans", "metric": {"agg": "count"}},
+    {"label": "NPL rate", "metric": {"agg": "rate", "column": "status", "values": ["NPL"], "label": "NPL rate"}},
+    {"label": "Average interest rate", "metric": {"agg": "mean", "column": "interest_rate", "unit": "%"}}
+  ],
+  "charts": [
+    {
+      "type": "line",
+      "title": "Monthly disbursement trend",
+      "x": "disbursement_date",
+      "y": {"agg": "sum", "column": "disbursed_amount", "unit": "BDT", "label": "Disbursed amount"},
+      "time_freq": "M",
+      "wide": true
+    },
+    {
+      "type": "bar",
+      "title": "NPL % by branch",
+      "subtitle": "Share of loans with status NPL",
+      "x": "branch",
+      "y": {"agg": "rate", "column": "status", "values": ["NPL"], "label": "NPL rate"}
+    },
+    {
+      "type": "hbar",
+      "title": "Top 10 borrowers by disbursed amount",
+      "x": "borrower_name",
+      "y": {"agg": "sum", "column": "disbursed_amount", "unit": "BDT", "label": "Disbursed amount"},
+      "top_n": 10
+    },
+    {
+      "type": "histogram",
+      "title": "Distribution of loan sizes",
+      "x": "disbursed_amount",
+      "x_unit": "BDT"
+    }
+  ],
+  "filters": [
+    {"column": "product_type", "label": "Product type"},
+    {"column": "branch"},
+    {"column": "disbursement_date", "label": "Disbursement date"}
+  ]
+}
